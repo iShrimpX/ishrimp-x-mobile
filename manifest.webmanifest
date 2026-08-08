@@ -1,0 +1,9 @@
+{
+  "name": "iShrimp X Mobile",
+  "short_name": "iShrimp X",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#f8fafc",
+  "icons": []
+}

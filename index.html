@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8fafc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="iShrimp X">
+<link rel="manifest" href="manifest.webmanifest">
+<title>iShrimp X Mobile Ver.3.8 Bilingual</title>
+<style>
+:root{
+  --bg:#eef2f7;--phone:#f8fafc;--card:#fff;--ink:#172033;--muted:#6b7280;
+  --line:#dbe2ea;--dark:#111827;--soft:#eef2f7;--danger:#b42318;--ok:#147a4b
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.desktop-shell{height:100dvh;display:flex;justify-content:center;padding:24px}
+.phone{
+  width:100%;max-width:430px;height:calc(100dvh - 48px);background:var(--phone);
+  border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(15,23,42,.10);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative
+}
+.topbar{
+  position:relative;z-index:20;background:#ffffffed;backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:calc(12px + env(safe-area-inset-top)) 16px 12px
+}
+.brand{font-weight:900;font-size:18px}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
+.content{
+  min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;padding:14px 14px 18px;
+  scroll-padding-top:10px
+}
+.screen{display:none}.screen.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.hero{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+h1,h2,h3{margin:0 0 8px} h2{font-size:22px} h3{font-size:16px}
+.muted{color:var(--muted)} .note{font-size:12px;color:var(--muted)}
+.metric-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.metric .label{font-size:12px;color:var(--muted);font-weight:700}.metric .value{font-size:26px;font-weight:900;margin-top:4px}
+.tank-list{display:grid;gap:10px}
+.tank-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer}
+.tank-title{font-size:19px;font-weight:900}.tank-meta{color:var(--muted);font-size:13px;margin-top:2px}
+.tank-status{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.stat{background:var(--soft);border-radius:12px;padding:8px;text-align:center}.stat b{display:block;font-size:15px}.stat span{font-size:11px;color:var(--muted)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.badge{font-size:11px;border-radius:999px;padding:5px 8px;background:var(--soft);font-weight:800}.badge.warn{background:#fff1f0;color:var(--danger)}.badge.ok{background:#eaf7ef;color:var(--ok)}
+.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:11px 13px;border-radius:13px;font-weight:800;min-height:44px}
+.btn.primary{background:var(--dark);color:white;border-color:var(--dark)} .btn.danger{color:var(--danger)}
+.btn.block{width:100%}
+.bottom-nav{
+  position:relative;z-index:20;background:#ffffffef;backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);
+  padding:7px 7px calc(7px + env(safe-area-inset-bottom))
+}
+.bottom-nav button{border:0;background:transparent;padding:8px 2px;border-radius:12px;font-size:11px;font-weight:800;color:#64748b}
+.bottom-nav button.active{background:var(--dark);color:white}
+.action-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.action{border:1px solid var(--line);background:white;border-radius:18px;padding:18px 10px;font-weight:900;min-height:86px}
+.action .emoji{display:block;font-size:24px;margin-bottom:7px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}
+label{font-size:13px;font-weight:800;color:#475569}
+input,select,textarea{width:100%;max-width:100%;min-width:0;border:1px solid #cfd8e3;background:white;border-radius:13px;padding:12px;font-size:16px;min-height:46px}
+input[type="date"],input[type="datetime-local"]{padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{border:1px solid var(--line);background:white;padding:9px 10px;border-radius:999px;font-size:13px}.tag.active{background:var(--dark);color:white}
+.history{display:grid;gap:9px}.record{border:1px solid var(--line);border-radius:15px;padding:12px;background:white}
+.record-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.chip{display:inline-block;background:var(--soft);border-radius:999px;padding:4px 7px;font-size:11px;font-weight:800}
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}.photo-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.back{margin-bottom:10px}
+.chart-controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.range-btn{border:1px solid var(--line);background:white;padding:8px 10px;border-radius:999px;font-weight:800}.range-btn.active{background:var(--dark);color:white}
+svg.chart{width:100%;height:auto;display:block;background:white;border:1px solid var(--line);border-radius:14px}.axis{stroke:#cbd5e1}.gridline{stroke:#e5e7eb}.line1,.line2{fill:none;stroke-width:3}.line1{stroke:#111827}.line2{stroke:#6b7280;stroke-dasharray:6 5}.dot1{fill:#111827}.dot2{fill:#6b7280}.chart-label{font-size:11px;fill:#64748b}
+.empty{padding:20px;text-align:center;border:1px dashed #cbd5e1;border-radius:14px;color:var(--muted)}.listing-card{border:1px solid var(--line);border-radius:15px;padding:12px;background:white}.listing-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.listing-price{font-size:20px;font-weight:900}.listing-status{display:inline-block;border-radius:999px;padding:5px 8px;background:var(--soft);font-size:11px;font-weight:800}.listing-status.selling{background:#eef2ff}.listing-status.sold{background:#eaf7ef;color:var(--ok)}.listing-status.shipped{background:#f3f4f6}.mini-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.mini-actions .btn{padding:8px 10px;min-height:38px;font-size:12px}
+@media(max-width:520px){
+  .desktop-shell{padding:0;height:100dvh}
+  .phone{
+    max-width:none;width:100%;height:100dvh;min-height:0;border:0;border-radius:0;box-shadow:none
+  }
+  .topbar{padding-left:14px;padding-right:14px}
+  .content{padding:12px 12px 16px}
+  .bottom-nav button{min-height:46px}
+}
+</style>
+</head>
+<body>
+<div class="desktop-shell">
+<div class="phone">
+  <div class="topbar">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div class="brand">iShrimp X Mobile<small id="appSubtitle">Breeding Manager Ver.3.8</small></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn" id="langJa" type="button">日本語</button>
+        <button class="btn" id="langEn" type="button">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <section id="dashboard" class="screen active">
+      <div class="hero">
+        <div><h2 data-i18n="dashboard">ダッシュボード</h2><div class="muted" data-i18n="todayStatus">今日の水槽状況</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <button class="btn" id="dataMgmtBtn">💾 <span data-i18n="dataManagement">データ管理</span></button>
+          <button class="btn" id="addTankBtn">＋ <span data-i18n="tank">水槽</span></button>
+        </div>
+      </div>
+
+      <div class="metric-row">
+        <div class="metric"><div class="label" data-i18n="tankCount">水槽数</div><div class="value" id="mTanks">0</div></div>
+        <div class="metric"><div class="label" data-i18n="pregRecords">抱卵記録</div><div class="value" id="mPreg">0</div></div>
+        <div class="metric"><div class="label" data-i18n="juvRecords">稚エビ記録</div><div class="value" id="mJuv">0</div></div>
+        <div class="metric"><div class="label" data-i18n="activeListings">出品中</div><div class="value" id="mListings">0</div></div>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="tanks">水槽</h3>
+        <div id="tankCards" class="tank-list"></div>
+      </div>
+    </section>
+
+    <section id="tankform" class="screen">
+      <button class="btn back" data-go="dashboard">← 戻る</button>
+      <div class="card">
+        <h2 data-i18n="addTank"> <span data-i18n="saveTank">水槽を登録</span></h2>
+        <div class="field"><label data-i18n="tankName">水槽名 / 番号 *</label><input id="tankName" placeholder="例：A01 Galaxy"></div>
+        <div class="field"><label data-i18n="variety">品種</label><input id="tankSpecies" placeholder="Red Galaxy"></div>
+        <div class="field"><label data-i18n="tankSize">サイズ</label><input id="tankSize" placeholder="60×30×36cm"></div>
+        <div class="field"><label data-i18n="setupDate">立ち上げ日</label><input id="tankStart" type="date"></div>
+        <div class="field"><label data-i18n="substrate">ソイル</label><input id="tankSubstrate"></div>
+        <div class="field"><label data-i18n="filtration">濾過</label><input id="tankFilter"></div>
+        <div class="field"><label data-i18n="notes">メモ</label><textarea id="tankNote"></textarea></div>
+        <button class="btn primary block" id="saveTankBtn"> <span data-i18n="saveTank">水槽を登録</span></button>
+      </div>
+    </section>
+
+    <section id="tankhome" class="screen">
+      <button class="btn back" data-go="dashboard">← 水槽一覧</button>
+      <div class="card">
+        <h2 id="currentTankTitle">水槽</h2>
+        <div class="muted" id="currentTankMeta"></div>
+      </div>
+      <div class="action-grid">
+        <button class="action" data-action="tankedit"><span class="emoji">✏️</span><span data-i18n="editTank">水槽情報編集</span></button>
+        <button class="action" data-action="obs"><span class="emoji">👀</span> <span data-i18n="observation">観察</span></button>
+        <button class="action" data-action="water"><span class="emoji">💧</span> <span data-i18n="waterParameters">水質</span></button>
+        <button class="action" data-action="breed"><span class="emoji">🥚</span> <span data-i18n="breeding">繁殖</span></button>
+        <button class="action" data-action="photos"><span class="emoji">📷</span> <span data-i18n="photos">写真</span></button>
+        <button class="action" data-action="charts"><span class="emoji">📈</span> <span data-i18n="charts">グラフ</span></button>
+        <button class="action" data-action="history"><span class="emoji">📜</span> <span data-i18n="history">履歴</span></button>
+        <button class="action" data-action="listings"><span class="emoji">🏷️</span> <span data-i18n="listings">出品</span></button>
+      </div>
+    </section>
+
+    
+    
+    <section id="datamgmt" class="screen">
+      <button class="btn back" data-go="tankhome">← <span data-i18n="tank">水槽</span></button>
+      <div class="card">
+        <h2 data-i18n="dataManagement">データ管理</h2>
+        <div class="note" data-i18n="backupNote" style="margin-bottom:12px">水槽・観察・水質・繁殖・写真・出品・濾過変更履歴をまとめてバックアップします。</div>
+        <button class="btn primary block" id="exportBackup" data-i18n="exportBackup">バックアップを書き出す</button>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="restoreBackup">バックアップを復元</h3>
+        <div class="note" data-i18n="restoreNote" style="margin-bottom:10px">JSONバックアップを選択すると、現在のデータを置き換えて復元します。</div>
+        <div class="field">
+          <label data-i18n="backupFile">バックアップファイル</label>
+          <input id="importBackupFile" type="file" accept=".json,application/json">
+        </div>
+        <button class="btn block" id="restoreBackupBtn" data-i18n="restoreBackup">バックアップを復元</button>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="backupInfo">現在のデータ</h3>
+        <div id="backupInfo" class="history"></div>
+      </div>
+    </section>
+
+    <section id="tankedit" class="screen">
+      <button class="btn back" data-go="tankhome">← <span data-i18n="tank">水槽</span></button>
+      <div class="card">
+        <h2 data-i18n="editTank">水槽情報編集</h2>
+        <div class="field"><label data-i18n="tankName">水槽名 / 番号 *</label><input id="editTankName"></div>
+        <div class="field"><label data-i18n="variety">品種</label><input id="editTankSpecies"></div>
+        <div class="field"><label data-i18n="tankSize">サイズ</label><input id="editTankSize"></div>
+        <div class="field"><label data-i18n="setupDate">立ち上げ日</label><input id="editTankStart" type="date"></div>
+        <div class="field"><label data-i18n="substrate">ソイル</label><input id="editTankSubstrate"></div>
+        <div class="field"><label data-i18n="filtration">濾過</label><input id="editTankFilter"></div>
+        <div class="field"><label data-i18n="notes">メモ</label><textarea id="editTankNote"></textarea></div>
+        <button class="btn primary block" id="saveTankEdit" data-i18n="saveChanges">変更を保存</button>
+      </div>
+      <div class="card">
+        <h3 data-i18n="filtrationHistory">濾過変更履歴</h3>
+        <div id="filterHistoryList" class="history"></div>
+      </div>
+    </section>
+
+    <section id="obs" class="screen">
+      <button class="btn back" data-go="tankhome">← 水槽</button>
+      <div class="card"><h2> <span data-i18n="observation">観察</span></h2>
+        <div class="field"><label data-i18n="dateTime">日時</label><input id="obsDate" type="datetime-local"></div>
+        <div class="field"><label data-i18n="activity">活動量</label><select id="obsActivity"><option value="">選択</option><option>活発</option><option>普通</option><option>低い</option><option>ほぼ動かない</option></select></div>
+        <div class="field"><label data-i18n="feedingResponse">餌食い</label><select id="obsFeed"><option value="">選択</option><option>非常に良い</option><option>良い</option><option>普通</option><option>弱い</option><option>無反応</option></select></div>
+        <div class="field"><label data-i18n="tags">タグ</label><div id="obsTags" class="tags"></div></div>
+        <div class="field"><label data-i18n="notes">メモ</label><textarea id="obsNote"></textarea></div>
+        <div class="field"><label data-i18n="photosMax3">写真（最大3枚）</label><input id="obsPhotos" type="file" accept="image/*" multiple></div>
+        <button class="btn primary block" id="saveObs"> <span data-i18n="saveObservation">観察を保存</span></button>
+      </div>
+    </section>
+
+    <section id="water" class="screen">
+      <button class="btn back" data-go="tankhome">← 水槽</button>
+      <div class="card"><h2> <span data-i18n="waterParameters">水質</span></h2>
+        <div class="field"><label data-i18n="dateTime">日時</label><input id="waterDate" type="datetime-local"></div>
+        <div class="field"><label data-i18n="temperature">水温 ℃</label><input id="wTemp" type="number" step="0.1"></div>
+        <div class="field"><label>pH</label><input id="wPH" type="number" step="0.01"></div>
+        <div class="field"><label>TDS ppm</label><input id="wTDS" type="number"></div>
+        <div class="field"><label>GH</label><input id="wGH" type="number" step="0.1"></div>
+        <div class="field"><label>KH</label><input id="wKH" type="number" step="0.1"></div>
+        <div class="field"><label>NO3 ppm</label><input id="wNO3" type="number" step="1"></div>
+        <div class="field"><label>NO2 ppm</label><input id="wNO2" type="number" step="0.01"></div>
+        <div class="field"><label>NH3/NH4 ppm</label><input id="wNH3" type="number" step="0.01"></div>
+        <div class="field"><label data-i18n="notes">メモ</label><textarea id="wNote"></textarea></div>
+        <button class="btn primary block" id="saveWater"> <span data-i18n="saveWater">水質を保存</span></button>
+      </div>
+    </section>
+
+    <section id="breed" class="screen">
+      <button class="btn back" data-go="tankhome">← 水槽</button>
+      <div class="card"><h2 data-i18n="berriedFemales">抱卵</h2>
+        <div class="field"><label data-i18n="observationDate">確認日</label><input id="pregDate" type="date"></div>
+        <div class="field"><label data-i18n="berriedCount">抱卵匹数</label><input id="pregCount" type="number" min="0"></div>
+        <div class="field"><label data-i18n="eggStage">卵の状態</label><select id="pregState"><option value="">選択</option><option>初期</option><option>中期</option><option>眼点確認</option><option>孵化間近</option></select></div>
+        <div class="field"><label> <span data-i18n="photos">写真</span></label><input id="pregPhotos" type="file" accept="image/*" multiple></div>
+        <div class="field"><label data-i18n="notes">メモ</label><textarea id="pregNote"></textarea></div>
+        <button class="btn primary block" id="savePreg"> <span data-i18n="saveBerried">抱卵を保存</span></button>
+      </div>
+      <div class="card"><h2 data-i18n="juveniles">稚エビ</h2>
+        <div class="field"><label data-i18n="observationDate">確認日</label><input id="juvDate" type="date"></div>
+        <div class="field"><label data-i18n="count">確認匹数</label><input id="juvCount" type="number" min="0"></div>
+        <div class="field"><label data-i18n="tankSize">サイズ</label><input id="juvSize" placeholder="例：2〜3mm"></div>
+        <div class="field"><label data-i18n="mainLocation">主な居場所</label><input id="juvLoc" placeholder="モス、ガラス面など"></div>
+        <div class="field"><label> <span data-i18n="photos">写真</span></label><input id="juvPhotos" type="file" accept="image/*" multiple></div>
+        <div class="field"><label data-i18n="notes">メモ</label><textarea id="juvNote"></textarea></div>
+        <button class="btn primary block" id="saveJuv"> <span data-i18n="saveJuvenile">稚エビを保存</span></button>
+      </div>
+    </section>
+
+    <section id="photos" class="screen">
+      <button class="btn back" data-go="tankhome">← 水槽</button>
+      <div class="card"><h2> <span data-i18n="photos">写真</span></h2><div id="photoList" class="photo-grid"></div></div>
+    </section>
+
+    <section id="history" class="screen">
+      <button class="btn back" data-go="tankhome">← 水槽</button>
+      <div class="card"><h2> <span data-i18n="history">履歴</span></h2><div id="historyList" class="history"></div></div>
+    </section>
+
+    
+    <section id="listings" class="screen">
+      <button class="btn back" data-go="tankhome">← 水槽</button>
+      <div class="card">
+        <h2 data-i18n="listingManagement">出品管理</h2>
+        <div class="field"><label data-i18n="listingTitle">出品タイトル *</label><input id="lstTitle" placeholder="例：レッドギャラクシー 4匹"></div>
+        <div class="field"><label data-i18n="salesChannel">販売先</label>
+          <select id="lstChannel">
+            <option value="yahoo">Yahoo!オークション</option>
+            <option value="mercari">メルカリ</option>
+            <option value="ownsite">自社販売サイト</option>
+            <option value="shop">店舗・対面販売</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+        <div class="field"><label data-i18n="channelName">販売先名（任意）</label><input id="lstChannelName" placeholder="例：iShrimp X Online Store"></div>
+        <div class="field"><label data-i18n="listingDate">出品日</label><input id="lstDate" type="date"></div>
+        <div class="field"><label data-i18n="endDate">終了日</label><input id="lstEndDate" type="date"></div>
+        <div class="field"><label data-i18n="quantity">匹数</label><input id="lstCount" type="number" min="1"></div>
+        <div class="field"><label data-i18n="startingPrice">開始価格</label><input id="lstStartPrice" type="number" min="0" placeholder="5000"></div>
+        <div class="field"><label data-i18n="finalPrice">落札価格</label><input id="lstFinalPrice" type="number" min="0" placeholder="例：12500"></div>
+        <div class="field"><label data-i18n="status">状態</label>
+          <select id="lstStatus">
+            <option value="selling">出品中</option>
+            <option value="sold">落札</option>
+            <option value="shipped">発送済み</option>
+            <option value="ended">終了</option>
+          </select>
+        </div>
+        <div class="field"><label data-i18n="salesUrl">販売ページURL</label><input id="lstUrl" type="url" placeholder="https://..."></div>
+        <div class="field"><label data-i18n="listingPhotos">出品写真（最大3枚）</label><input id="lstPhotos" type="file" accept="image/*" multiple></div>
+        <div class="field"><label data-i18n="notes">メモ</label><textarea id="lstNote" placeholder="グレード、選別理由、落札者向けメモなど"></textarea></div>
+        <button class="btn primary block" id="saveListing"> <span data-i18n="saveListing">出品情報を保存</span></button>
+      </div>
+      <div class="metric-row">
+        <div class="metric"><div class="label" data-i18n="listingCount">出品件数</div><div class="value" id="lstMetricCount">0</div></div>
+        <div class="metric"><div class="label" data-i18n="avgSale">平均落札額</div><div class="value" id="lstMetricAvg">¥0</div></div>
+        <div class="metric"><div class="label" data-i18n="avgUnitPrice">平均1匹単価</div><div class="value" id="lstMetricUnit">¥0</div></div>
+        <div class="metric"><div class="label" data-i18n="avgDaysToSell">平均販売日数</div><div class="value" id="lstMetricDays">0日</div></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="byChannel">販売先別</h3>
+        <div id="channelSummary" class="history"></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="listingsFromTank">この水槽からの出品履歴</h3>
+        <div id="listingList" class="history"></div>
+      </div>
+    </section>
+
+    <section id="charts" class="screen">
+      <button class="btn back" data-go="tankhome">← 水槽</button>
+      <div class="card"><h2 data-i18n="waterCharts">水質グラフ</h2>
+        <div class="chart-controls" id="rangeControls">
+          <button class="range-btn active" data-days="7">7日</button>
+          <button class="range-btn" data-days="30">30日</button>
+          <button class="range-btn" data-days="90">90日</button>
+          <button class="range-btn" data-days="all">全期間</button>
+        </div>
+        <h3>NO3</h3><svg id="cNO3" class="chart" viewBox="0 0 380 220"></svg>
+        <h3 style="margin-top:14px">GH / KH</h3><svg id="cGHKH" class="chart" viewBox="0 0 380 220"></svg>
+        <h3 style="margin-top:14px">pH</h3><svg id="cPH" class="chart" viewBox="0 0 380 220"></svg>
+        <h3 style="margin-top:14px">TDS</h3><svg id="cTDS" class="chart" viewBox="0 0 380 220"></svg>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="bottom-nav">
+    <button class="active" data-go="dashboard"> <span data-i18n="home">ホーム</span></button>
+    <button data-go="tankform"> <span data-i18n="addTankShort">水槽追加</span></button>
+    <button id="currentNav" data-go="tankhome">水槽</button>
+    <button data-go="dashboard"> <span data-i18n="list">一覧</span></button>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const KEY='ishrimp_mobile_v30';
+let state={tanks:[],records:[],listings:[],tankChanges:[],nextTank:1,nextRecord:1,nextListing:1,nextTankChange:1};
+let currentTankId=null, chartDays=7;
+const TAGS=['ツマツマ','水面付近','脱皮','死亡','抱卵','孵化','稚エビ','隠れる','食欲低下','新規導入','換水','異常なし'];
+
+const I18N={
+  ja:{
+    dashboard:'ダッシュボード',todayStatus:'今日の水槽状況',tank:'水槽',tankCount:'水槽数',
+    pregRecords:'抱卵記録',juvRecords:'稚エビ記録',activeListings:'出品中',tanks:'水槽',
+    addTank:'水槽を登録',editTank:'水槽情報編集',saveChanges:'変更を保存',filtrationHistory:'濾過変更履歴',
+    dataManagement:'データ管理',backupNote:'水槽・観察・水質・繁殖・写真・出品・濾過変更履歴をまとめてバックアップします。',
+    exportBackup:'バックアップを書き出す',restoreBackup:'バックアップを復元',
+    restoreNote:'JSONバックアップを選択すると、現在のデータを置き換えて復元します。',
+    backupFile:'バックアップファイル',backupInfo:'現在のデータ',tankName:'水槽名 / 番号 *',variety:'品種',tankSize:'サイズ',
+    setupDate:'立ち上げ日',substrate:'ソイル',filtration:'濾過',notes:'メモ',saveTank:'水槽を登録',
+    observation:'観察',waterParameters:'水質',breeding:'繁殖',photos:'写真',charts:'グラフ',
+    history:'履歴',listings:'出品',dateTime:'日時',activity:'活動量',feedingResponse:'餌食い',
+    tags:'タグ',photosMax3:'写真（最大3枚）',saveObservation:'観察を保存',temperature:'水温 ℃',
+    saveWater:'水質を保存',berriedFemales:'抱卵',observationDate:'確認日',berriedCount:'抱卵匹数',
+    eggStage:'卵の状態',saveBerried:'抱卵を保存',juveniles:'稚エビ',count:'確認匹数',
+    mainLocation:'主な居場所',saveJuvenile:'稚エビを保存',listingManagement:'出品管理',
+    listingTitle:'出品タイトル *',salesChannel:'販売先',channelName:'販売先名（任意）',
+    listingDate:'出品日',endDate:'終了日',quantity:'匹数',startingPrice:'開始価格',
+    finalPrice:'落札価格',status:'状態',salesUrl:'販売ページURL',listingPhotos:'出品写真（最大3枚）',
+    saveListing:'出品情報を保存',listingCount:'出品件数',avgSale:'平均落札額',
+    avgUnitPrice:'平均1匹単価',avgDaysToSell:'平均販売日数',byChannel:'販売先別',
+    listingsFromTank:'この水槽からの出品履歴',waterCharts:'水質グラフ',home:'ホーム',
+    addTankShort:'水槽追加',list:'一覧',
+    tagLabels:['ツマツマ','水面付近','脱皮','死亡','抱卵','孵化','稚エビ','隠れる','食欲低下','新規導入','換水','異常なし']
+  },
+  en:{
+    dashboard:'Dashboard',todayStatus:"Today's tank status",tank:'Tank',tankCount:'Tanks',
+    pregRecords:'Berried Records',juvRecords:'Juvenile Records',activeListings:'Active Listings',tanks:'Tanks',
+    addTank:'Add Tank',editTank:'Edit Tank',saveChanges:'Save Changes',filtrationHistory:'Filtration Change History',
+    dataManagement:'Data Management',backupNote:'Back up tanks, observations, water parameters, breeding, photos, listings, and filtration change history in one file.',
+    exportBackup:'Export Backup',restoreBackup:'Restore Backup',
+    restoreNote:'Select a JSON backup to replace the current data and restore it.',
+    backupFile:'Backup File',backupInfo:'Current Data',tankName:'Tank Name / ID *',variety:'Variety',tankSize:'Tank Size',
+    setupDate:'Setup Date',substrate:'Substrate',filtration:'Filtration',notes:'Notes',saveTank:'Add Tank',
+    observation:'Observation',waterParameters:'Water Parameters',breeding:'Breeding',photos:'Photos',
+    charts:'Charts',history:'History',listings:'Listings',dateTime:'Date & Time',activity:'Activity',
+    feedingResponse:'Feeding Response',tags:'Tags',photosMax3:'Photos (up to 3)',
+    saveObservation:'Save Observation',temperature:'Temperature °C',saveWater:'Save Water Parameters',
+    berriedFemales:'Berried Females',observationDate:'Observation Date',berriedCount:'Berried Females',
+    eggStage:'Egg Stage',saveBerried:'Save Breeding Record',juveniles:'Juveniles',count:'Count',
+    mainLocation:'Main Location',saveJuvenile:'Save Juvenile Record',listingManagement:'Listing Management',
+    listingTitle:'Listing Title *',salesChannel:'Sales Channel',channelName:'Channel Name (optional)',
+    listingDate:'Listing Date',endDate:'End Date',quantity:'Quantity',startingPrice:'Starting Price',
+    finalPrice:'Final Sale Price',status:'Status',salesUrl:'Listing / Sales URL',
+    listingPhotos:'Listing Photos (up to 3)',saveListing:'Save Listing',listingCount:'Listings',
+    avgSale:'Average Sale',avgUnitPrice:'Avg. Price / Shrimp',avgDaysToSell:'Avg. Days to Sell',
+    byChannel:'By Sales Channel',listingsFromTank:'Listings from This Tank',
+    waterCharts:'Water Parameter Charts',home:'Home',addTankShort:'Add Tank',list:'Tanks',
+    tagLabels:['Grazing','Near Surface','Molting','Death','Berried','Hatching','Juveniles','Hiding','Low Appetite','New Addition','Water Change','No Issues']
+  }
+};
+let currentLang='ja';
+function applyLanguage(lang){
+  currentLang=lang;
+  try{localStorage.setItem('ishrimp_lang',lang)}catch(e){}
+  document.documentElement.lang=lang==='ja'?'ja':'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.dataset.i18n;
+    if(I18N[lang][key]!==undefined)el.textContent=I18N[lang][key];
+  });
+  $('appSubtitle').textContent=lang==='ja'?'Breeding Manager Ver.3.8':'Breeding Manager Ver.3.8';
+  $('langJa').classList.toggle('primary',lang==='ja');
+  $('langEn').classList.toggle('primary',lang==='en');
+  renderTags();
+  renderDashboard();
+  if(currentTankId!==null){
+    renderTankHome();
+    renderListings();
+    renderHistory();
+  }
+}
+function renderTags(){
+  const labels=I18N[currentLang].tagLabels;
+  $('obsTags').innerHTML=labels.map((t,i)=>`<button type="button" class="tag" data-tag-index="${i}">${t}</button>`).join('');
+}
+
+const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+function today(){return nowLocal().slice(0,10)}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.tanks&&p.records){
+      state=p;
+      if(!Array.isArray(state.listings))state.listings=[];
+      if(!Array.isArray(state.tankChanges))state.tankChanges=[];
+      if(!state.nextTankChange)state.nextTankChange=(Math.max(0,...state.tankChanges.map(x=>Number(x.id)||0))+1);
+      state.listings=state.listings.map(x=>{
+        if(x.startPrice===undefined && x.price!==undefined)x.startPrice=x.price;
+        if(x.finalPrice===undefined)x.finalPrice='';
+        if(x.endDate===undefined)x.endDate='';
+        if(x.channel===undefined)x.channel='yahoo';
+        if(x.channelName===undefined)x.channelName='';
+        return x;
+      });
+      if(!state.nextListing)state.nextListing=(Math.max(0,...state.listings.map(x=>Number(x.id)||0))+1)
+    }}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){alert('保存容量が不足しています。写真を減らしてください。');return false}}
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id));
+  if(id==='dashboard')renderDashboard();
+  if(id==='tankhome')renderTankHome();
+  if(id==='tankedit')renderTankEdit();
+  if(id==='datamgmt')renderBackupInfo();
+  if(id==='history')renderHistory();
+  if(id==='photos')renderPhotos();
+  if(id==='charts')renderCharts();
+  if(id==='listings')renderListings();
+  window.scrollTo(0,0);
+}
+function currentTank(){return state.tanks.find(t=>t.id===currentTankId)}
+function renderDashboard(){
+  const todayStr=today();
+  $('mTanks').textContent=state.tanks.length;
+  $('mPreg').textContent=state.records.filter(r=>r.type==='pregnant').length;
+  $('mJuv').textContent=state.records.filter(r=>r.type==='juvenile').length;
+  const seen=new Set(state.records.filter(r=>r.type==='observation'&&(r.datetime||'').startsWith(todayStr)).map(r=>r.tankId));
+  $('mListings').textContent=state.listings.filter(x=>x.status==='selling').length;
+  if(!state.tanks.length){$('tankCards').innerHTML='<div class="empty">水槽を登録してください。</div>';return}
+  $('tankCards').innerHTML=state.tanks.map(t=>{
+    const wr=[...state.records].filter(r=>r.tankId===t.id&&r.type==='water').sort((a,b)=>(b.datetime||'').localeCompare(a.datetime||''))[0];
+    const preg=[...state.records].filter(r=>r.tankId===t.id&&r.type==='pregnant').sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+    const juv=[...state.records].filter(r=>r.tankId===t.id&&r.type==='juvenile').sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+    const observed=seen.has(t.id);
+    const selling=state.listings.filter(x=>x.tankId===t.id&&x.status==='selling').length;
+    return `<div class="tank-card" data-open="${t.id}">
+      <div class="tank-title">${esc(t.name)}</div>
+      <div class="tank-meta">${esc([t.species,t.size].filter(Boolean).join(' / '))}</div>
+      <div class="tank-status">
+        <div class="stat"><b>${preg?.count||0}</b><span>抱卵</span></div>
+        <div class="stat"><b>${juv?.count||0}</b><span>稚エビ</span></div>
+        <div class="stat"><b>${wr?.nitrate||'—'}</b><span>NO3</span></div>
+      </div>
+      <div class="badges"><span class="badge ${observed?'ok':'warn'}">${currentLang==='ja'?(observed?'今日観察済み':'今日未観察'):(observed?'Observed Today':'Not Observed Today')}</span>${selling?`<span class="badge">${currentLang==='ja'?'出品中':'Active'} ${selling}</span>`:''}${wr?.ph?`<span class="badge">pH ${esc(wr.ph)}</span>`:''}${wr?.tds?`<span class="badge">TDS ${esc(wr.tds)}</span>`:''}</div>
+    </div>`
+  }).join('');
+}
+function renderTankHome(){
+  const t=currentTank();if(!t){go('dashboard');return}
+  $('currentTankTitle').textContent=t.name;
+  const setupLabel=currentLang==='ja'?'立上 ':'Setup ';
+  const filterLabel=currentLang==='ja'?'濾過: ':'Filtration: ';
+  $('currentTankMeta').textContent=[t.species,t.size,t.startDate?(setupLabel+t.startDate):'',t.filter?(filterLabel+t.filter):''].filter(Boolean).join(' / ');
+}
+
+
+function renderBackupInfo(){
+  const photoCount=state.records.reduce((n,r)=>n+(Array.isArray(r.photos)?r.photos.length:0),0)
+    + state.listings.reduce((n,x)=>n+(Array.isArray(x.photos)?x.photos.length:0),0);
+  const rows=[
+    [currentLang==='ja'?'水槽':'Tanks',state.tanks.length],
+    [currentLang==='ja'?'記録':'Records',state.records.length],
+    [currentLang==='ja'?'出品':'Listings',state.listings.length],
+    [currentLang==='ja'?'濾過変更':'Filtration changes',(state.tankChanges||[]).length],
+    [currentLang==='ja'?'写真':'Photos',photoCount]
+  ];
+  $('backupInfo').innerHTML=rows.map(([k,v])=>`<div class="record"><div class="record-head"><b>${esc(k)}</b><b>${v}</b></div></div>`).join('');
+}
+function makeBackupPayload(){
+  return {
+    app:'iShrimp X Mobile',
+    version:'3.6',
+    exportedAt:new Date().toISOString(),
+    data:state
+  };
+}
+function exportBackup(){
+  const payload=makeBackupPayload();
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`iShrimpX_backup_${today()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function restoreBackupFromFile(file){
+  const text=await file.text();
+  const parsed=JSON.parse(text);
+  const incoming=parsed&&parsed.data?parsed.data:parsed;
+  if(!incoming || !Array.isArray(incoming.tanks) || !Array.isArray(incoming.records)){
+    throw new Error('invalid');
+  }
+  if(!Array.isArray(incoming.listings))incoming.listings=[];
+  if(!Array.isArray(incoming.tankChanges))incoming.tankChanges=[];
+  if(!incoming.nextTank)incoming.nextTank=Math.max(0,...incoming.tanks.map(x=>Number(x.id)||0))+1;
+  if(!incoming.nextRecord)incoming.nextRecord=Math.max(0,...incoming.records.map(x=>Number(x.id)||0))+1;
+  if(!incoming.nextListing)incoming.nextListing=Math.max(0,...incoming.listings.map(x=>Number(x.id)||0))+1;
+  if(!incoming.nextTankChange)incoming.nextTankChange=Math.max(0,...incoming.tankChanges.map(x=>Number(x.id)||0))+1;
+  state=incoming;
+  save();
+  currentTankId=null;
+  renderDashboard();
+  renderBackupInfo();
+}
+
+function renderTankEdit(){
+  const t=currentTank();
+  if(!t){go('dashboard');return}
+  $('editTankName').value=t.name||'';
+  $('editTankSpecies').value=t.species||'';
+  $('editTankSize').value=t.size||'';
+  $('editTankStart').value=t.startDate||'';
+  $('editTankSubstrate').value=t.substrate||'';
+  $('editTankFilter').value=t.filter||'';
+  $('editTankNote').value=t.note||'';
+  renderFilterHistory();
+}
+function renderFilterHistory(){
+  const rows=(state.tankChanges||[])
+    .filter(x=>x.tankId===currentTankId && x.type==='filtration')
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const emptyText=currentLang==='ja'?'濾過変更履歴はまだありません。':'No filtration changes yet.';
+  $('filterHistoryList').innerHTML=rows.length?rows.map(x=>`
+    <div class="record">
+      <div class="record-head">
+        <div><span class="chip">${currentLang==='ja'?'濾過変更':'Filtration Change'}</span> <b>${esc((x.date||'').replace('T',' '))}</b></div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="note">${currentLang==='ja'?'変更前':'Before'}</div>
+        <div>${esc(x.before||'—')}</div>
+        <div class="note" style="margin-top:7px">${currentLang==='ja'?'変更後':'After'}</div>
+        <div>${esc(x.after||'—')}</div>
+      </div>
+    </div>`).join(''):`<div class="empty">${emptyText}</div>`;
+}
+
+function addRecord(type,data){data.id=state.nextRecord++;data.type=type;data.tankId=currentTankId;state.records.push(data);save()}
+function recordText(r){
+  if(r.type==='observation')return [r.activity,r.feeding,(r.tags||[]).join('・'),r.note].filter(Boolean).join(' / ');
+  if(r.type==='water')return [`pH ${r.ph||'—'}`,`TDS ${r.tds||'—'}`,`GH ${r.gh||'—'}`,`KH ${r.kh||'—'}`,`NO3 ${r.nitrate||'—'}`,r.note].filter(Boolean).join(' / ');
+  if(r.type==='pregnant')return [`抱卵 ${r.count||0}匹`,r.eggState,r.note].filter(Boolean).join(' / ');
+  if(r.type==='juvenile')return [`稚エビ ${r.count||0}匹`,r.size,r.location,r.note].filter(Boolean).join(' / ');
+  return '';
+}
+function dateOf(r){return r.datetime||r.date||''}
+function typeLabel(t){
+  const ja={observation:'観察',water:'水質',pregnant:'抱卵',juvenile:'稚エビ'};
+  const en={observation:'Observation',water:'Water',pregnant:'Berried',juvenile:'Juveniles'};
+  return (currentLang==='ja'?ja:en)[t]||t;
+}
+function renderHistory(){
+  const rows=state.records.filter(r=>r.tankId===currentTankId).sort((a,b)=>dateOf(b).localeCompare(dateOf(a)));
+  $('historyList').innerHTML=rows.length?rows.map(r=>`<div class="record"><div class="record-head"><div><span class="chip">${typeLabel(r.type)}</span> <b>${esc(dateOf(r).replace('T',' '))}</b></div><button class="btn danger" data-del="${r.id}">削除</button></div><div style="margin-top:7px">${esc(recordText(r))}</div>${r.photos?.length?`<div class="photo-grid">${r.photos.map(p=>`<img src="${p}" alt="記録写真">`).join('')}</div>`:''}</div>`).join(''):'<div class="empty">記録はまだありません。</div>';
+}
+function renderPhotos(){
+  const pics=state.records.filter(r=>r.tankId===currentTankId&&r.photos?.length).flatMap(r=>r.photos);
+  $('photoList').innerHTML=pics.length?pics.map(p=>`<img src="${p}" alt="シュリンプ写真">`).join(''):'<div class="empty" style="grid-column:1/-1">写真はまだありません。</div>';
+}
+function compress(file){return new Promise((res,rej)=>{const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const max=1200,scale=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};img.src=rd.result};rd.onerror=rej;rd.readAsDataURL(file)})}
+async function photos(input){return Promise.all([...input.files].slice(0,3).map(compress))}
+
+function listingChannelLabel(c,name){
+  if(name)return name;
+  const ja={yahoo:'Yahoo!オークション',mercari:'メルカリ',ownsite:'自社販売サイト',shop:'店舗・対面販売',other:'その他'};
+  const en={yahoo:'Yahoo! Auctions',mercari:'Mercari',ownsite:'Own Store',shop:'In-person / Retail',other:'Other'};
+  return (currentLang==='ja'?ja:en)[c]||(currentLang==='ja'?'その他':'Other');
+}
+function listingStatusLabel(s){
+  const ja={selling:'出品中',sold:'落札',shipped:'発送済み',ended:'終了'};
+  const en={selling:'Active',sold:'Sold',shipped:'Shipped',ended:'Ended'};
+  return (currentLang==='ja'?ja:en)[s]||s;
+}
+function dayDiff(start,end){
+  if(!start||!end)return null;
+  const a=new Date(start+'T00:00:00'),b=new Date(end+'T00:00:00');
+  const d=Math.round((b-a)/86400000);
+  return Number.isFinite(d)&&d>=0?d:null;
+}
+function renderListings(){
+  const rows=state.listings.filter(x=>x.tankId===currentTankId).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const soldRows=rows.filter(x=>Number(x.finalPrice)>0);
+  const avg=soldRows.length?Math.round(soldRows.reduce((s,x)=>s+Number(x.finalPrice||0),0)/soldRows.length):0;
+  const unitRows=soldRows.filter(x=>Number(x.count)>0);
+  const avgUnit=unitRows.length?Math.round(unitRows.reduce((s,x)=>s+(Number(x.finalPrice)/Number(x.count)),0)/unitRows.length):0;
+  const dayRows=rows.map(x=>dayDiff(x.date,x.endDate)).filter(x=>x!==null);
+  const avgDays=dayRows.length?Math.round(dayRows.reduce((a,b)=>a+b,0)/dayRows.length):0;
+
+  $('lstMetricCount').textContent=rows.length;
+  $('lstMetricAvg').textContent='¥'+avg.toLocaleString();
+  $('lstMetricUnit').textContent='¥'+avgUnit.toLocaleString();
+  $('lstMetricDays').textContent=avgDays+'日';
+
+  const channelMap={};
+  rows.forEach(x=>{
+    const key=listingChannelLabel(x.channel,x.channelName);
+    if(!channelMap[key])channelMap[key]={count:0,sales:0,sold:0};
+    channelMap[key].count++;
+    if(Number(x.finalPrice)>0){channelMap[key].sales+=Number(x.finalPrice);channelMap[key].sold++}
+  });
+  const channelRows=Object.entries(channelMap);
+  $('channelSummary').innerHTML=channelRows.length?channelRows.map(([name,v])=>{
+    const avg=v.sold?Math.round(v.sales/v.sold):0;
+    return `<div class="record"><div class="record-head"><div><b>${esc(name)}</b><div class="note">${v.count}件</div></div><div style="text-align:right"><b>¥${v.sales.toLocaleString()}</b><div class="note">平均 ¥${avg.toLocaleString()}</div></div></div></div>`;
+  }).join(''):'<div class="empty">販売実績はまだありません。</div>';
+
+  $('listingList').innerHTML=rows.length?rows.map(x=>{
+    const days=dayDiff(x.date,x.endDate);
+    const unit=(Number(x.finalPrice)>0&&Number(x.count)>0)?Math.round(Number(x.finalPrice)/Number(x.count)):null;
+    return `
+    <div class="listing-card">
+      <div class="listing-top">
+        <div>
+          <div style="font-weight:900">${esc(x.title)}</div>
+          <div class="note">${esc(listingChannelLabel(x.channel,x.channelName))}</div>
+          <div class="note">出品 ${esc(x.date||'—')} / 終了 ${esc(x.endDate||'—')} / ${esc(x.count||'—')}匹</div>
+        </div>
+        <span class="listing-status ${esc(x.status)}">${listingStatusLabel(x.status)}</span>
+      </div>
+      <div style="margin-top:8px">
+        <div class="note">開始価格</div>
+        <div class="listing-price">¥${Number(x.startPrice||0).toLocaleString()}</div>
+      </div>
+      <div style="margin-top:8px">
+        <div class="note">落札価格</div>
+        <div class="listing-price">${Number(x.finalPrice)>0?'¥'+Number(x.finalPrice).toLocaleString():'—'}</div>
+      </div>
+      <div class="badges">
+        ${days!==null?`<span class="badge">販売まで ${days}日</span>`:''}
+        ${unit!==null?`<span class="badge">1匹 ¥${unit.toLocaleString()}</span>`:''}
+      </div>
+      ${x.note?`<div style="margin-top:6px">${esc(x.note)}</div>`:''}
+      ${x.photos?.length?`<div class="photo-grid">${x.photos.map(p=>`<img src="${p}" alt="出品写真">`).join('')}</div>`:''}
+      <div class="mini-actions">
+        ${x.url?`<button class="btn" data-open-url="${esc(x.url)}">販売ページを開く</button>`:''}
+        <button class="btn" data-status="${x.id}:sold">落札</button>
+        <button class="btn" data-status="${x.id}:shipped">発送済み</button>
+        <button class="btn danger" data-del-listing="${x.id}">削除</button>
+      </div>
+    </div>`
+  }).join(''):'<div class="empty">この水槽からの出品はまだありません。</div>';
+}
+
+function waterRows(){
+  let rows=state.records.filter(r=>r.tankId===currentTankId&&r.type==='water'&&r.datetime).map(r=>({...r,_d:new Date(r.datetime)})).sort((a,b)=>a._d-b._d);
+  if(chartDays!=='all'){const cut=new Date();cut.setDate(cut.getDate()-Number(chartDays));rows=rows.filter(r=>r._d>=cut)}
+  return rows;
+}
+function num(v){const n=Number(v);return Number.isFinite(n)?n:null}
+function draw(svgId,rows,series,fixedMin=null){
+  const svg=$(svgId),W=380,H=220,L=42,R=12,T=15,B=34,vals=[];
+  rows.forEach(r=>series.forEach(s=>{const n=num(r[s.key]);if(n!==null)vals.push(n)}));
+  if(!vals.length){svg.innerHTML='<text x="190" y="110" text-anchor="middle" class="chart-label">記録がありません</text>';return}
+  let ymin=fixedMin!==null?fixedMin:Math.min(...vals),ymax=Math.max(...vals);if(ymin===ymax){ymin-=1;ymax+=1}const pad=(ymax-ymin)*.12;if(fixedMin===null)ymin-=pad;ymax+=pad;
+  let xmin=Math.min(...rows.map(r=>r._d.getTime())),xmax=Math.max(...rows.map(r=>r._d.getTime()));if(xmin===xmax){xmin-=43200000;xmax+=43200000}
+  const x=t=>L+(t-xmin)/(xmax-xmin)*(W-L-R),y=v=>T+(ymax-v)/(ymax-ymin)*(H-T-B);
+  let out='';for(let i=0;i<=4;i++){const yy=T+i*(H-T-B)/4,val=ymax-i*(ymax-ymin)/4;out+=`<line x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}" class="gridline"/><text x="${L-6}" y="${yy+4}" text-anchor="end" class="chart-label">${Math.round(val*100)/100}</text>`}
+  out+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" class="axis"/>`;
+  series.forEach((s,si)=>{const pts=rows.map(r=>{const n=num(r[s.key]);return n===null?null:[x(r._d.getTime()),y(n)]});let d='',on=false;pts.forEach(p=>{if(!p){on=false;return}d+=(on?' L ':' M ')+p[0]+' '+p[1];on=true});out+=`<path d="${d}" class="${si?'line2':'line1'}"/>`;pts.forEach(p=>{if(p)out+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" class="${si?'dot2':'dot1'}"/>`})});
+  svg.innerHTML=out;
+}
+function renderCharts(){const r=waterRows();draw('cNO3',r,[{key:'nitrate'}],0);draw('cGHKH',r,[{key:'gh'},{key:'kh'}],0);draw('cPH',r,[{key:'ph'}]);draw('cTDS',r,[{key:'tds'}],0)}
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+$('addTankBtn').onclick=()=>go('tankform');
+$('dataMgmtBtn').onclick=()=>go('datamgmt');
+$('tankCards').addEventListener('click',e=>{const c=e.target.closest('[data-open]');if(c){currentTankId=Number(c.dataset.open);go('tankhome')}});
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.action)));
+
+$('saveTankBtn').onclick=()=>{
+  const name=$('tankName').value.trim();if(!name){alert('水槽名を入力してください。');return}
+  const t={id:state.nextTank++,name,species:$('tankSpecies').value,size:$('tankSize').value,startDate:$('tankStart').value,substrate:$('tankSubstrate').value,filter:$('tankFilter').value,note:$('tankNote').value};
+  state.tanks.push(t);save();currentTankId=t.id;['tankName','tankSpecies','tankSize','tankStart','tankSubstrate','tankFilter','tankNote'].forEach(id=>$(id).value='');go('tankhome');
+};
+
+renderTags();
+$('obsTags').addEventListener('click',e=>{if(e.target.classList.contains('tag'))e.target.classList.toggle('active')});
+
+
+
+$('exportBackup').addEventListener('click',exportBackup);
+$('restoreBackupBtn').addEventListener('click',async()=>{
+  const file=$('importBackupFile').files[0];
+  if(!file){
+    alert(currentLang==='ja'?'バックアップファイルを選択してください。':'Please select a backup file.');
+    return;
+  }
+  const ok=confirm(currentLang==='ja'
+    ?'現在のデータをバックアップ内容で置き換えます。よろしいですか？'
+    :'Replace the current data with this backup?');
+  if(!ok)return;
+  try{
+    await restoreBackupFromFile(file);
+    $('importBackupFile').value='';
+    alert(currentLang==='ja'?'復元しました。':'Backup restored.');
+    go('dashboard');
+  }catch(e){
+    console.error(e);
+    alert(currentLang==='ja'?'バックアップを読み込めませんでした。':'Could not read this backup.');
+  }
+});
+
+$('saveTankEdit').onclick=()=>{
+  const t=currentTank();
+  if(!t)return;
+  const newName=$('editTankName').value.trim();
+  if(!newName){
+    alert(currentLang==='ja'?'水槽名を入力してください。':'Please enter a tank name.');
+    return;
+  }
+  const oldFilter=t.filter||'';
+  const newFilter=$('editTankFilter').value.trim();
+
+  t.name=newName;
+  t.species=$('editTankSpecies').value;
+  t.size=$('editTankSize').value;
+  t.startDate=$('editTankStart').value;
+  t.substrate=$('editTankSubstrate').value;
+  t.filter=newFilter;
+  t.note=$('editTankNote').value;
+
+  if(oldFilter!==newFilter){
+    state.tankChanges.push({
+      id:state.nextTankChange++,
+      tankId:currentTankId,
+      type:'filtration',
+      date:nowLocal(),
+      before:oldFilter,
+      after:newFilter
+    });
+  }
+  save();
+  renderTankHome();
+  renderTankEdit();
+  alert(currentLang==='ja'?'水槽情報を更新しました。':'Tank information updated.');
+};
+
+$('saveObs').onclick=async()=>{
+  const d={datetime:$('obsDate').value,activity:$('obsActivity').value,feeding:$('obsFeed').value,tags:[...document.querySelectorAll('#obsTags .tag.active')].map(x=>TAGS[Number(x.dataset.tagIndex)]),note:$('obsNote').value,photos:await photos($('obsPhotos'))};
+  addRecord('observation',d);$('obsNote').value='';$('obsPhotos').value='';document.querySelectorAll('#obsTags .tag.active').forEach(x=>x.classList.remove('active'));go('tankhome')
+};
+$('saveWater').onclick=()=>{
+  addRecord('water',{datetime:$('waterDate').value,temp:$('wTemp').value,ph:$('wPH').value,tds:$('wTDS').value,gh:$('wGH').value,kh:$('wKH').value,nitrate:$('wNO3').value,nitrite:$('wNO2').value,ammonia:$('wNH3').value,note:$('wNote').value});go('tankhome')
+};
+$('savePreg').onclick=async()=>{addRecord('pregnant',{date:$('pregDate').value,count:$('pregCount').value,eggState:$('pregState').value,note:$('pregNote').value,photos:await photos($('pregPhotos'))});go('tankhome')};
+$('saveJuv').onclick=async()=>{addRecord('juvenile',{date:$('juvDate').value,count:$('juvCount').value,size:$('juvSize').value,location:$('juvLoc').value,note:$('juvNote').value,photos:await photos($('juvPhotos'))});go('tankhome')};
+
+$('historyList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b&&confirm('この記録を削除しますか？')){state.records=state.records.filter(r=>r.id!==Number(b.dataset.del));save();renderHistory()}});
+$('rangeControls').addEventListener('click',e=>{const b=e.target.closest('[data-days]');if(!b)return;chartDays=b.dataset.days==='all'?'all':Number(b.dataset.days);document.querySelectorAll('.range-btn').forEach(x=>x.classList.toggle('active',x===b));renderCharts()});
+
+
+$('saveListing').onclick=async()=>{
+  const title=$('lstTitle').value.trim();
+  if(!title){alert('出品タイトルを入力してください。');return}
+  const item={
+    id:state.nextListing++,
+    tankId:currentTankId,
+    title,
+    channel:$('lstChannel').value,
+    channelName:$('lstChannelName').value.trim(),
+    date:$('lstDate').value,
+    endDate:$('lstEndDate').value,
+    count:$('lstCount').value,
+    startPrice:$('lstStartPrice').value,
+    finalPrice:$('lstFinalPrice').value,
+    status:$('lstStatus').value,
+    url:$('lstUrl').value.trim(),
+    note:$('lstNote').value,
+    photos:await photos($('lstPhotos'))
+  };
+  state.listings.push(item);save();
+  ['lstTitle','lstChannelName','lstCount','lstStartPrice','lstFinalPrice','lstUrl','lstNote'].forEach(id=>$(id).value='');
+  $('lstChannel').value='yahoo';$('lstPhotos').value='';$('lstStatus').value='selling';$('lstDate').value=today();$('lstEndDate').value='';
+  renderListings();
+};
+$('listingList').addEventListener('click',e=>{
+  const urlBtn=e.target.closest('[data-open-url]');
+  if(urlBtn){window.open(urlBtn.dataset.openUrl,'_blank');return}
+  const statusBtn=e.target.closest('[data-status]');
+  if(statusBtn){
+    const [id,status]=statusBtn.dataset.status.split(':');
+    const item=state.listings.find(x=>x.id===Number(id));
+    if(item){item.status=status;save();renderListings();renderDashboard()}
+    return;
+  }
+  const delBtn=e.target.closest('[data-del-listing]');
+  if(delBtn&&confirm('この出品記録を削除しますか？')){
+    state.listings=state.listings.filter(x=>x.id!==Number(delBtn.dataset.delListing));
+    save();renderListings();renderDashboard();
+  }
+});
+
+$('langJa').addEventListener('click',()=>applyLanguage('ja'));
+$('langEn').addEventListener('click',()=>applyLanguage('en'));
+
+load();
+$('obsDate').value=nowLocal();$('waterDate').value=nowLocal();$('pregDate').value=today();$('juvDate').value=today();$('lstDate').value=today();$('lstEndDate').value='';
+let savedLang='ja';
+try{savedLang=localStorage.getItem('ishrimp_lang')||((navigator.language||'').toLowerCase().startsWith('ja')?'ja':'en')}catch(e){}
+applyLanguage(savedLang);
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>
